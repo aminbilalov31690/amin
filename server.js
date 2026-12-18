@@ -5,7 +5,7 @@ const { URL } = require("url");
 const PORT = process.env.PORT || 3000;
 const HOST = "0.0.0.0";
 const LOGIN_PIN = "1001";
-const ADMIN_PIN = "1001";
+const ADMIN_PIN = "2121";
 
 const state = {
   profile: {
