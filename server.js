@@ -367,4 +367,34 @@ const server = http.createServer(async (req, res) => {
   if (pathname === "/api/state" && req.method === "GET") { res.writeHead(200,{"Content-Type":"application/json; charset=utf-8"}); return res.end(JSON.stringify({ok:true,state})); }
   if (pathname === "/api/login" && req.method === "POST") {
     const b = await readJsonBody(req);
-    if (String(b.pin ||
+    if (String(b.pin || "") === LOGIN_PIN) { res.writeHead(200,{"Content-Type":"application/json"}); return res.end('{"ok":true}'); }
+    res.writeHead(401,{"Content-Type":"application/json"}); return res.end('{"ok":false,"error":"PIN səhvdir"}');
+  }
+  if (pathname === "/api/admin/login" && req.method === "POST") {
+    const b = await readJsonBody(req);
+    if (String(b.pin || "") === ADMIN_PIN) {
+      res.writeHead(200,{"Content-Type":"application/json","Set-Cookie":"m10_admin=1; Path=/; HttpOnly; SameSite=Lax"});
+      return res.end('{"ok":true}');
+    }
+    res.writeHead(401,{"Content-Type":"application/json"}); return res.end('{"ok":false,"error":"PIN səhvdir"}');
+  }
+  if (pathname === "/api/update" && req.method === "POST") {
+    if (getCookie(req,"m10_admin") !== "1") { res.writeHead(403,{"Content-Type":"application/json"}); return res.end('{"ok":false,"error":"Admin icazəsi yoxdur"}'); }
+    const b = await readJsonBody(req);
+    const bal = Number(String(b.balance ?? "").replace(",", "."));
+    if (!Number.isNaN(bal) && String(b.balance ?? "").trim() !== "") state.balance = bal;
+    const amt = Number(String(b.amount ?? "").replace(",", "."));
+    if (b.title && !Number.isNaN(amt) && String(b.amount ?? "").trim() !== "") {
+      state.transactions.unshift({id:Date.now(),dateGroup:"Bu gün",type:"m10",title:String(b.title),sub:"Admin yeniləməsi",amount:amt});
+    }
+    res.writeHead(200,{"Content-Type":"application/json; charset=utf-8"});
+    return res.end(JSON.stringify({ok:true,state}));
+  }
+  res.writeHead(404,{"Content-Type":"text/plain; charset=utf-8"});
+  res.end("Not Found");
+});
+
+server.listen(PORT, HOST, () => {
+  const ips = Object.values(os.networkInterfaces()).flat().filter(n => n && n.family === "IPv4" && !n.internal).map(n => n.address);
+  console.log(`Server running at http://${HOST}:${PORT} (LAN: ${ips.join(", ") || "none"})`);
+});
