@@ -12,11 +12,18 @@ const state = {
     fullName: "Vasim Məmmədov Zirəddin",
     phone: "+994 70 628 05 55",
     rawPhone: "0706280555",
+    version: "Versiya m10 1.475.3",
   },
   balance: 5657.8,
   transactions: [
-    { id: 1, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank Bankomatı", sub: "Nağdlaşdırma", amount: -36.0 },
+    { id: 1, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -36.0 },
     { id: 2, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 37.0 },
+    { id: 3, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -30.0 },
+    { id: 4, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 31.0 },
+    { id: 5, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -20.0 },
+    { id: 6, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 4.0 },
+    { id: 7, dateGroup: "13 dekabr", type: "visa", title: "4169 73** **** 9071", sub: "Karta köçürmə", amount: -5.0 },
+    { id: 8, dateGroup: "12 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 15.0 },
   ],
 };
 
@@ -30,11 +37,8 @@ function escapeHtml(value) {
 
 function getCookie(req, name) {
   const raw = req.headers.cookie || "";
-  const parts = raw.split(";").map((s) => s.trim());
-  for (const part of parts) {
-    if (part.startsWith(name + "=")) {
-      return decodeURIComponent(part.slice(name.length + 1));
-    }
+  for (const part of raw.split(";").map((s) => s.trim())) {
+    if (part.startsWith(name + "=")) return decodeURIComponent(part.slice(name.length + 1));
   }
   return "";
 }
@@ -47,57 +51,38 @@ function renderLoginHtml() {
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>m10 — Giriş</title>
   <style>
-    :root{--bg:#0b0c10;--card:#14171f;--line:#262b38;--pink:#ff1e56;--pink2:#c9186b;--muted:#9aa3b2}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#281024 0%,var(--bg) 60%);color:#fff}
-    .phone{width:100%;max-width:390px;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:28px 22px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
-    .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-    .logo{background:linear-gradient(135deg,var(--pink),var(--pink2));padding:8px 14px;border-radius:999px;font-weight:900;font-size:18px;letter-spacing:.5px}
-    .tag{font-size:12px;color:var(--muted)}
-    .name{font-size:21px;font-weight:800;margin:0}
-    .phone-num{color:var(--muted);font-size:14px;margin:6px 0 22px}
-    .dots{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
-    .dot{width:14px;height:14px;border-radius:50%;border:2px solid #454d61;transition:.15s}
-    .dot.on{background:var(--pink);border-color:var(--pink)}
-    input{width:100%;padding:14px;border-radius:16px;border:1px solid var(--line);background:#0d1016;color:#fff;font-size:22px;letter-spacing:10px;text-align:center}
-    .btn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;font-size:16px;font-weight:800;cursor:pointer}
-    .err{min-height:20px;margin-top:12px;text-align:center;color:#ff6b8b;font-size:13px}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#f4f5f7;color:#141519;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .card{width:100%;max-width:390px;background:#fff;border-radius:28px;padding:26px 22px;box-shadow:0 14px 40px rgba(0,0,0,.08)}
+    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .logo{background:#18e0b5;color:#0b2b24;font-weight:900;padding:6px 12px;border-radius:999px;font-size:15px}
+    .sub{font-size:12px;color:#6d727d}
+    h1{margin:0;font-size:20px}
+    .phone{color:#6d727d;font-size:14px;margin:4px 0 18px}
+    input{width:100%;padding:14px;border-radius:16px;border:1px solid #e2e5ea;background:#f7f8fa;font-size:22px;letter-spacing:10px;text-align:center}
+    button{width:100%;margin-top:12px;padding:15px;border:0;border-radius:18px;background:#111318;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+    .err{min-height:20px;margin-top:10px;text-align:center;color:#d92d52;font-size:13px}
   </style>
 </head>
 <body>
-  <div class="phone">
-    <div class="brand">
-      <div class="logo">m10</div>
-      <div class="tag">Təhlükəsiz giriş</div>
-    </div>
-    <h1 class="name">${escapeHtml(state.profile.fullName)}</h1>
-    <div class="phone-num">${escapeHtml(state.profile.phone)}</div>
-    <div class="dots" id="dots">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    </div>
-    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" />
-    <button class="btn" id="loginBtn" type="button">Daxil ol</button>
+  <div class="card">
+    <div class="top"><span class="logo">m10</span><span class="sub">PIN ilə giriş</span></div>
+    <h1>${escapeHtml(state.profile.fullName)}</h1>
+    <div class="phone">${escapeHtml(state.profile.phone)}</div>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+    <button id="btn" type="button">Daxil ol</button>
     <div class="err" id="err"></div>
   </div>
   <script>
-    const pin = document.getElementById("pin");
-    const err = document.getElementById("err");
-    const dots = [...document.querySelectorAll(".dot")];
-    function syncDots(){ dots.forEach((d,i)=>d.classList.toggle("on", i < pin.value.length)); }
-    pin.addEventListener("input", syncDots);
-    async function submitPin(){
+    const pin = document.getElementById("pin"), err = document.getElementById("err");
+    async function go(){
       err.textContent = "";
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: pin.value.trim() }),
-      });
-      const data = await res.json();
-      if (data.ok) location.href = "/app";
-      else { err.textContent = data.error || "PIN səhvdir"; pin.value = ""; syncDots(); }
+      const r = await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:pin.value.trim()})});
+      const d = await r.json();
+      if(d.ok) location.href="/app"; else err.textContent = d.error || "PIN səhvdir";
     }
-    document.getElementById("loginBtn").addEventListener("click", submitPin);
-    pin.addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
+    document.getElementById("btn").addEventListener("click", go);
+    pin.addEventListener("keydown", e => { if(e.key==="Enter") go(); });
   </script>
 </body>
 </html>`;
@@ -111,134 +96,238 @@ function renderAppHtml() {
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>m10</title>
   <style>
-    :root{--bg:#0b0c10;--panel:#151821;--panel2:#1c202c;--line:#292f3f;--pink:#ff1e56;--pink2:#c9186b;--muted:#9aa3b2;--green:#2ecc71}
+    :root{--bg:#f5f6f8;--card:#fff;--ink:#121316;--muted:#6c717a;--line:#eceef2;--mint:#18e0b5;--green:#16a34a}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:92px}
-    .app{max-width:430px;margin:0 auto;padding:16px}
-    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-    .user-name{font-size:17px;font-weight:800}
-    .user-phone{font-size:12px;color:var(--muted)}
-    .logout{color:#ff6b8b;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-    .wallet{background:linear-gradient(135deg,#ff1e56 0%,#d91656 52%,#7b1fa2 100%);border-radius:26px;padding:22px;box-shadow:0 16px 40px rgba(255,30,86,.25)}
-    .wallet-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.92}
-    .wallet-logo{font-weight:900;font-size:18px;background:rgba(0,0,0,.22);padding:4px 10px;border-radius:999px}
-    .balance{font-size:36px;font-weight:900;margin:10px 0 16px;letter-spacing:-.5px}
-    .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .act{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:0;border-radius:16px;padding:11px 8px;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
-    .cards-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-    .mini-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
-    .mini-card .k{font-size:11px;color:var(--muted)}
-    .mini-card .v{font-size:14px;font-weight:800;margin-top:4px}
-    .card-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
-    .card-box h3{margin:0 0 10px;font-size:15px}
-    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green);margin-bottom:10px}
-    .dot-live{width:7px;height:7px;border-radius:50%;background:var(--green)}
-    .tx-date{font-size:12px;color:var(--muted);font-weight:700;margin:10px 0 6px}
-    .tx-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #202533}
-    .tx-row:last-child{border-bottom:0}
-    .tx-ico{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:var(--panel2);border:1px solid var(--line);flex-shrink:0}
-    .tx-ico.kb{color:#69b7ff}
-    .tx-ico.visa{color:#ffd166}
-    .tx-meta{flex:1;min-width:0}
-    .tx-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .tx-sub{font-size:12px;color:var(--muted);margin-top:2px}
-    .tx-amt{font-size:14px;font-weight:800;white-space:nowrap}
-    .tx-amt.pos{color:var(--green)}
-    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,18,26,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-    .nav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);padding:10px 12px}
-    .nav-btn{background:none;border:0;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:6px}
-    .nav-btn.active{color:#fff}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:88px}
+    .wrap{max-width:430px;margin:0 auto;padding:14px 16px}
+    .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .qr-btn{display:flex;align-items:center;gap:10px;background:none;border:0;font-size:16px;font-weight:700;cursor:pointer;padding:0;color:var(--ink)}
+    .qr-ico{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--line);font-weight:900}
+    .hdr-r{display:flex;gap:10px;align-items:center}
+    .hide-btn{width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:16px}
+    .chat-ico{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:900;color:#083329}
+    .bal-card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.03)}
+    .bal-lbl{font-size:13px;color:var(--muted)}
+    .bal-num{font-size:40px;font-weight:900;letter-spacing:-1px;margin:6px 0 16px}
+    .bal-num span{font-size:24px;font-weight:700}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .act{border:0;border-radius:16px;background:#f1f2f5;padding:14px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+    .sec-h{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;font-size:19px;font-weight:800}
+    .sec-h small{font-size:14px;font-weight:600;color:var(--muted)}
+    .hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+    .pay-item{min-width:96px;background:var(--card);border-radius:18px;padding:12px 10px;text-align:center;flex-shrink:0}
+    .pay-ava{width:44px;height:44px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+    .pay-t{font-size:12px;font-weight:700}
+    .pay-s{font-size:11px;color:var(--muted);margin-top:2px}
+    .box-card{background:var(--card);border-radius:20px;padding:16px}
+    .add-box{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:#f1f2f5;border:0;border-radius:14px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .story{min-width:112px;height:132px;border-radius:18px;padding:12px;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:flex-end;border:3px solid #3b82f6;flex-shrink:0}
+    .srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .srv{background:var(--card);border-radius:20px;padding:16px;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:15px}
+    .srv .badge{align-self:flex-start;background:#16a34a;color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+    .search{width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:15px;margin-bottom:12px}
+    .cat-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);padding:14px 16px;border-radius:16px;margin-bottom:8px;font-weight:600}
+    .pct{background:#6d5dfc;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+    .tx-date{font-size:15px;font-weight:800;color:var(--muted);margin:14px 0 8px}
+    .tx{display:flex;align-items:center;gap:12px;background:var(--card);padding:12px 14px;border-radius:16px;margin-bottom:8px}
+    .tx-b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:11px;flex-shrink:0}
+    .tx-b.kb{background:#be123c;color:#fff}
+    .tx-b.visa{background:#eef2ff;color:#1d4ed8}
+    .tx-b.m10{background:#d1fae5;color:#065f46}
+    .tx-m{flex:1;min-width:0}
+    .tx-t{font-weight:700;font-size:14px}
+    .tx-s{font-size:12px;color:var(--muted)}
+    .tx-a{font-weight:800;font-size:14px}
+    .tx-a.pos{color:var(--green)}
+    .prof-card{background:var(--card);border-radius:18px;padding:4px 14px;margin-bottom:12px}
+    .prof-row{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+    .prof-row:last-child{border-bottom:0}
+    .exit-btn{width:100%;background:var(--card);border:0;border-radius:16px;padding:15px;font-size:15px;font-weight:700;text-align:left;cursor:pointer;color:var(--ink)}
+    .ver{text-align:center;color:var(--muted);font-size:13px;margin:14px 0}
+    .qr-modal{position:fixed;inset:0;background:var(--mint);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+    .qr-modal.open{display:flex}
+    .qr-close{position:fixed;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:18px;font-weight:800;cursor:pointer}
+    .qr-box{width:100%;max-width:340px;background:#fff;border-radius:26px;padding:24px;text-align:center}
+    .qr-grid{width:210px;height:210px;margin:16px auto;border:10px solid #111;position:relative;background:repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 22px 22px}
+    .qr-mid{position:absolute;inset:0;margin:auto;width:54px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-weight:900;color:#083329}
+    .qr-act{width:100%;max-width:340px;margin-top:12px;border:0;border-radius:16px;background:#fff;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+    .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:20}
+    .tabbar-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px}
+    .tab{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .tab.active{color:var(--ink)}
+    .hidden{display:none}
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div>
-        <div class="user-name" id="fullName">${escapeHtml(state.profile.fullName)}</div>
-        <div class="user-phone" id="phone">${escapeHtml(state.profile.phone)}</div>
-      </div>
-      <a class="logout" href="/">Çıxış</a>
-    </div>
-
-    <div class="wallet">
-      <div class="wallet-top">
-        <span>Ümumi balans</span>
-        <span class="wallet-logo">m10</span>
-      </div>
-      <div class="balance" id="balText">${Number(state.balance).toFixed(2)} ₼</div>
-      <div class="actions">
-        <button class="act" type="button" onclick="focusTx()">Artır</button>
-        <button class="act" type="button" onclick="focusTx()">Köçür</button>
-        <button class="act" type="button" onclick="focusTx()">Ödəniş</button>
+  <div class="wrap">
+    <div class="hdr" id="topHdr">
+      <button class="qr-btn" type="button" onclick="toggleQr(true)"><span class="qr-ico">QR</span>Mənim QR</button>
+      <div class="hdr-r">
+        <button class="hide-btn" type="button" onclick="toggleHide()">👁</button>
+        <div class="chat-ico">••</div>
       </div>
     </div>
 
-    <div class="cards-row">
-      <div class="mini-card">
-        <div class="k">Mobil nömrə</div>
-        <div class="v">${escapeHtml(state.profile.rawPhone)}</div>
+    <section id="tab-home">
+      <div class="bal-card">
+        <div class="bal-lbl">m10 balansım</div>
+        <div class="bal-num" id="balText">5657<span>.80 ₼</span></div>
+        <div class="actions">
+          <button class="act" type="button" onclick="switchTab('pay')">+ Artırmaq</button>
+          <button class="act" type="button" onclick="switchTab('history')">↗ Köçürmək</button>
+        </div>
       </div>
-      <div class="mini-card">
-        <div class="k">Status</div>
-        <div class="v">Aktiv · AZN</div>
-      </div>
-    </div>
 
-    <div class="card-box" id="txBox">
-      <div class="live-pill"><span class="dot-live"></span>Canlı sinxron aktivdir</div>
-      <h3>Əməliyyat tarixçəsi</h3>
-      <div id="txSections"></div>
-    </div>
+      <div class="sec-h">Mənim ödənişlərim <small onclick="switchTab('pay')" style="cursor:pointer">Hamısı &gt;</small></div>
+      <div class="hscroll" id="homeFavs"></div>
+
+      <div class="sec-h">Kartlarım və hesablarım <small>Hamısı &gt;</small></div>
+      <div class="box-card">
+        <div style="color:var(--muted)">Qoşulmuş hesab yoxdur</div>
+        <button class="add-box" type="button" onclick="switchTab('profile')">+ Hesab əlavə et</button>
+      </div>
+
+      <div class="hscroll" style="margin-top:16px">
+        <div class="story" style="background:linear-gradient(160deg,#991b1b,#ef4444)">Sehrli təqvim</div>
+        <div class="story" style="background:linear-gradient(160deg,#7e22ce,#ec4899)">GTA VI burada!</div>
+        <div class="story" style="background:linear-gradient(160deg,#4338ca,#a78bfa)">Hesabların bir yerdə!</div>
+        <div class="story" style="background:linear-gradient(160deg,#0f766e,#18e0b5)">Yeni funksiya</div>
+      </div>
+
+      <div class="sec-h">Servislərimiz</div>
+      <div class="srv-grid">
+        <div class="srv"><div>m10-da 50 000 ₼-dək kredit</div><div>💳</div></div>
+        <div class="srv"><div>BakıKart</div><div>🪪</div></div>
+        <div class="srv"><div>Qarajım</div><div>🚗</div></div>
+        <div class="srv"><div>Beynəlxalq köçürmələr</div><div>🪙</div></div>
+        <div class="srv"><div>eSim</div><div>📶</div></div>
+        <div class="srv"><div>Rəqəmsal xidmətlər mərkəzi</div><span class="badge">Yeni</span></div>
+      </div>
+    </section>
+
+    <section id="tab-pay" class="hidden">
+      <div class="sec-h">Mənim ödənişlərim <small>Hamısı &gt;</small></div>
+      <div class="hscroll" id="payFavs"></div>
+      <input class="search" id="srvSearch" placeholder="Axtarış" oninput="renderCats()" />
+      <div id="catList"></div>
+    </section>
+
+    <section id="tab-qr" class="hidden">
+      <div class="box-card" style="text-align:center;margin-top:12px">
+        <h3>Bir Pay QR</h3>
+        <p style="color:var(--muted);font-size:14px">Ödəniş və ya köçürmə üçün Mənim QR ekranını açın.</p>
+        <button class="act" style="width:100%" type="button" onclick="toggleQr(true)">Mənim QR-ı göstər</button>
+      </div>
+    </section>
+
+    <section id="tab-history" class="hidden">
+      <div class="hdr" style="margin-top:4px"><h2 style="margin:0;font-size:28px">Tarixçə</h2><div class="hdr-r"><button class="hide-btn" onclick="toggleHide()">👁</button></div></div>
+      <div id="txList"></div>
+    </section>
+
+    <section id="tab-profile" class="hidden">
+      <h2 style="margin:6px 0 4px;font-size:28px">Profil</h2>
+      <div style="color:var(--muted);margin-bottom:14px" id="profPhone">${escapeHtml(state.profile.phone)}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="box-card" style="text-align:center"><div style="color:#6d5dfc;font-size:22px">👤</div><div style="font-weight:700;margin-top:6px">Məlumatlarım</div><div style="font-size:12px;color:var(--muted)">${escapeHtml(state.profile.fullName)}</div></div>
+        <div class="box-card" style="text-align:center;cursor:pointer" onclick="toggleQr(true)"><div style="color:#6d5dfc;font-size:22px">▦</div><div style="font-weight:700;margin-top:6px">Mənim QR</div></div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-row"><span>Tənzimləmələr</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Sənədlər</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Tariflər və limitlər</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Hesabdan çıxarış</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Açıq bankçılıq</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Əlaqə</span><span>&gt;</span></div>
+        <div class="prof-row"><span>Dil · Azərbaycan</span><span>&gt;</span></div>
+        <div class="prof-row"><span>PashaPay-də karyera</span><span>&gt;</span></div>
+      </div>
+      <button class="exit-btn" type="button" onclick="location.href='/'">m10-dan çıxmaq</button>
+      <div class="ver">${escapeHtml(state.profile.version)}</div>
+    </section>
   </div>
 
-  <nav class="nav">
-    <div class="nav-in">
-      <button class="nav-btn active" type="button" onclick="scrollToTop()">Əsas</button>
-      <button class="nav-btn" type="button" onclick="focusTx()">Tarixçə</button>
+  <div class="qr-modal" id="qrModal">
+    <button class="qr-close" type="button" onclick="toggleQr(false)">✕</button>
+    <div class="qr-box">
+      <h3 style="margin:0">Mənim QR</h3>
+      <div class="qr-grid"><div class="qr-mid">m10</div></div>
+      <div style="color:var(--muted);font-size:13px">Kodu oxutmaq üçün göstərin və pul köçürməsini əldə edin</div>
+    </div>
+    <button class="qr-act" type="button" onclick="alert('QR linki kopyalandı')">↗ Paylaşmaq</button>
+    <button class="qr-act" type="button" onclick="window.print()">⎙ Yadda saxla</button>
+  </div>
+
+  <nav class="tabbar">
+    <div class="tabbar-in">
+      <button class="tab active" id="btn-home" onclick="switchTab('home')"><span>🏠</span>Əsas</button>
+      <button class="tab" id="btn-pay" onclick="switchTab('pay')"><span>💳</span>Ödənişlər</button>
+      <button class="tab" id="btn-qr" onclick="toggleQr(true)"><span>⛶</span>Bir Pay QR</button>
+      <button class="tab" id="btn-history" onclick="switchTab('history')"><span>🕒</span>Tarixçə</button>
+      <button class="tab" id="btn-profile" onclick="switchTab('profile')"><span>👤</span>Profil</button>
     </div>
   </nav>
 
   <script>
-    function esc(v){ return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-    function renderTx(list){
-      const box = document.getElementById("txSections");
-      if (!list || !list.length) { box.innerHTML = '<div class="user-phone">Əməliyyat yoxdur</div>'; return; }
-      const map = new Map();
-      for (const tx of list) {
-        const k = tx.dateGroup || "Digər";
-        if (!map.has(k)) map.set(k, []);
-        map.get(k).push(tx);
+    const CATS = [
+      ["Mobil operatorlar","1%"],["Kommunal xidmət","1%"],["Bank xidmətləri",""],["BakıKart",""],
+      ["Rəqəmsal xidmətlər mərkəzi",""],["Telefon","1%"],["Dövlət ödənişləri",""],["İnternet","1%"],
+      ["Sığorta",""],["Nəqliyyat",""],["Cərimələr",""],["Mağazalar şəbəkəsi E-ticarət",""],
+      ["Çatdırılma xidməti",""],["Elanlar və kuponlar",""],["Əyləncə",""]
+    ];
+    let hidden = false, latestState = null;
+    function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+    function toggleQr(open){document.getElementById("qrModal").classList.toggle("open",!!open);}
+    function toggleHide(){hidden=!hidden;if(latestState)paint(latestState);}
+    function switchTab(t){
+      for(const k of ["home","pay","qr","history","profile"]){
+        document.getElementById("tab-"+k).classList.toggle("hidden",k!==t);
+        const b=document.getElementById("btn-"+k); if(b) b.classList.toggle("active",k===t);
       }
-      let html = "";
-      for (const [group, items] of map.entries()) {
-        html += '<div class="tx-date">' + esc(group) + '</div>';
-        for (const t of items) {
-          const isPos = Number(t.amount) >= 0;
-          const type = t.type === "kb" ? "kb" : t.type === "visa" ? "visa" : "m10";
-          const badge = type === "kb" ? "KB" : type === "visa" ? "VISA" : "M10";
-          const sign = isPos ? "+" : "";
-          html += '<div class="tx-row">' +
-            '<div class="tx-ico ' + type + '">' + badge + '</div>' +
-            '<div class="tx-meta"><div class="tx-title">' + esc(t.title) + '</div><div class="tx-sub">' + esc(t.sub) + '</div></div>' +
-            '<div class="tx-amt ' + (isPos ? "pos" : "") + '">' + sign + Number(t.amount).toFixed(2) + ' ₼</div>' +
-          '</div>';
+      document.getElementById("topHdr").classList.toggle("hidden",t==="history"||t==="profile");
+    }
+    function renderFavs(p){
+      const html =
+        '<div class="pay-item"><div class="pay-ava" style="background:#3b82f6">📱</div><div class="pay-t">Nömrəm</div><div class="pay-s">'+esc(p.phone.slice(0,11))+'...</div></div>'+
+        '<div class="pay-item"><div class="pay-ava" style="background:#e11d48">nar</div><div class="pay-t">V</div><div class="pay-s">'+esc(p.rawPhone)+'</div></div>'+
+        '<div class="pay-item"><div class="pay-ava" style="background:#6d28d9">α</div><div class="pay-t">Azercell</div><div class="pay-s">504266112</div></div>'+
+        '<div class="pay-item"><div class="pay-ava" style="background:#6d28d9">α</div><div class="pay-t">Azercell</div><div class="pay-s">50513...</div></div>';
+      document.getElementById("homeFavs").innerHTML = html;
+      document.getElementById("payFavs").innerHTML = html;
+    }
+    function renderCats(){
+      const q = (document.getElementById("srvSearch").value||"").toLowerCase();
+      document.getElementById("catList").innerHTML = CATS.filter(([n])=>n.toLowerCase().includes(q))
+        .map(([n,p])=>'<div class="cat-row"><span>'+esc(n)+'</span>'+(p?'<span class="pct">♦ '+p+'</span>':'')+'</div>').join("");
+    }
+    function renderTx(list){
+      const map = new Map();
+      for(const t of list||[]){const k=t.dateGroup||"Digər";if(!map.has(k))map.set(k,[]);map.get(k).push(t);}
+      let out="";
+      for(const [g,items] of map.entries()){
+        out+='<div class="tx-date">'+esc(g)+'</div>';
+        for(const t of items){
+          const pos=Number(t.amount)>=0, cls=t.type==="kb"?"kb":t.type==="visa"?"visa":"m10", lbl=t.type==="kb"?"KB":t.type==="visa"?"VISA":"M10";
+          const amt=hidden?"•••• ₼":(pos?"+":"")+Number(t.amount).toFixed(2)+" ₼";
+          out+='<div class="tx"><div class="tx-b '+cls+'">'+lbl+'</div><div class="tx-m"><div class="tx-t">'+esc(t.title)+'</div><div class="tx-s">'+esc(t.sub)+'</div></div><div class="tx-a '+(pos?"pos":"")+'">'+amt+'</div></div>';
         }
       }
-      box.innerHTML = html;
+      document.getElementById("txList").innerHTML = out;
     }
-    async function syncState(){
-      try {
-        const res = await fetch("/api/state", { cache: "no-store" });
-        const data = await res.json();
-        if (!data.ok) return;
-        document.getElementById("balText").textContent = Number(data.state.balance).toFixed(2) + " ₼";
-        renderTx(data.state.transactions);
-      } catch {}
+    function paint(s){
+      latestState = s;
+      const n = Number(s.balance).toFixed(2).split(".");
+      document.getElementById("balText").innerHTML = hidden ? "•••• <span>₼</span>" : esc(n[0])+'<span>.'+esc(n[1])+' ₼</span>';
+      document.getElementById("profPhone").textContent = s.profile.phone;
+      renderFavs(s.profile);
+      renderTx(s.transactions);
     }
-    function scrollToTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
-    function focusTx(){ document.getElementById("txBox").scrollIntoView({behavior:"smooth"}); }
-    syncState();
-    setInterval(syncState, 3000);
+    async function sync(){
+      try{const r=await fetch("/api/state",{cache:"no-store"});const d=await r.json();if(d.ok)paint(d.state);}catch{}
+    }
+    renderCats();
+    sync();
+    setInterval(sync,3000);
   </script>
 </body>
 </html>`;
@@ -246,212 +335,36 @@ function renderAppHtml() {
 
 function renderAdminHtml(authorized) {
   if (!authorized) {
-    return `<!doctype html>
-<html lang="az">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Admin Giriş</title>
-  <style>
-    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0c10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    .box{width:100%;max-width:360px;background:#151821;border:1px solid #292f3f;border-radius:24px;padding:24px}
-    h2{margin:0 0 8px}
-    p{margin:0 0 16px;color:#9aa3b2;font-size:13px}
-    input{width:100%;box-sizing:border-box;padding:13px;border-radius:14px;border:1px solid #292f3f;background:#0d1016;color:#fff;font-size:18px;text-align:center;letter-spacing:6px}
-    button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#ff1e56;color:#fff;font-weight:800;cursor:pointer}
-    .err{color:#ff6b8b;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
-  </style>
-</head>
-<body>
-  <div class="box">
-    <h2>Admin Panel</h2>
-    <p>Ayrı idarəetmə səhifəsinə daxil olmaq üçün PIN yazın.</p>
-    <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" />
-    <button id="btn" type="button">Daxil ol</button>
-    <div class="err" id="err"></div>
-  </div>
-  <script>
-    async function auth(){
-      const pin = document.getElementById("pin").value.trim();
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin }),
-      });
-      const data = await res.json();
-      if (data.ok) location.reload();
-      else document.getElementById("err").textContent = data.error || "PIN səhvdir";
-    }
-    document.getElementById("btn").addEventListener("click", auth);
-  </script>
-</body>
-</html>`;
+    return `<!doctype html><html lang="az"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Admin Giriş</title>
+    <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f5f7;font-family:sans-serif}.box{width:92%;max-width:360px;background:#fff;padding:24px;border-radius:22px}input,button{width:100%;padding:13px;border-radius:12px;margin-top:10px;box-sizing:border-box}button{border:0;background:#111318;color:#fff;font-weight:700;cursor:pointer}</style></head>
+    <body><div class="box"><h3 style="margin:0 0 8px">Ayrı Admin Panel</h3><input id="pin" type="password" placeholder="Admin PIN"/><button id="b">Daxil ol</button><div id="e" style="color:#d92d52;margin-top:8px"></div></div>
+    <script>document.getElementById("b").onclick=async()=>{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:document.getElementById("pin").value.trim()})});const d=await r.json();if(d.ok)location.reload();else document.getElementById("e").textContent=d.error||"Səhv PIN";};</script></body></html>`;
   }
-
-  return `<!doctype html>
-<html lang="az">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>m10 — İdarəetmə Paneli</title>
-  <style>
-    body{margin:0;padding:20px;background:#0b0c10;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    .wrap{max-width:440px;margin:0 auto}
-    .card{background:#151821;border:1px solid #292f3f;border-radius:22px;padding:18px;margin-bottom:14px}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-    a{color:#ff6b8b;text-decoration:none;font-size:13px;font-weight:700}
-    label{display:block;font-size:12px;color:#9aa3b2;margin-bottom:6px}
-    input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #292f3f;background:#0d1016;color:#fff;font-size:15px;margin-bottom:12px}
-    button{width:100%;padding:14px;border:0;border-radius:15px;background:#ff1e56;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-    .msg{margin-top:10px;font-size:13px;color:#2ecc71;min-height:18px;text-align:center}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <div><strong>Ayrı Admin Panel</strong><div style="font-size:12px;color:#9aa3b2">${escapeHtml(state.profile.fullName)}</div></div>
-      <a href="/app">Kabinetə bax →</a>
-    </div>
-    <div class="card">
-      <label for="newBal">Balans (AZN)</label>
-      <input id="newBal" type="text" value="${Number(state.balance).toFixed(2)}" />
-      <label for="txTitle">Əməliyyat başlığı (istəyə bağlı)</label>
-      <input id="txTitle" type="text" placeholder="Məs: Köçürmə" />
-      <label for="txAmt">Məbləğ (məs: -10 və ya 25)</label>
-      <input id="txAmt" type="text" placeholder="Məs: 25" />
-      <button id="saveBtn" type="button">Yadda saxla və telefona göndər</button>
-      <div class="msg" id="msg"></div>
-    </div>
-  </div>
-  <script>
-    document.getElementById("saveBtn").addEventListener("click", async () => {
-      const balance = String(document.getElementById("newBal").value || "").replace(",", ".");
-      const title = document.getElementById("txTitle").value.trim();
-      const amount = String(document.getElementById("txAmt").value || "").replace(",", ".");
-      const res = await fetch("/api/update", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ balance, title, amount }),
-      });
-      const data = await res.json();
-      const msg = document.getElementById("msg");
-      if (data.ok) {
-        msg.style.color = "#2ecc71";
-        msg.textContent = "Yeniləndi: " + Number(data.state.balance).toFixed(2) + " ₼";
-      } else {
-        msg.style.color = "#ff6b8b";
-        msg.textContent = data.error || "Xəta baş verdi";
-      }
-    });
-  </script>
-</body>
-</html>`;
+  return `<!doctype html><html lang="az"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>m10 Admin</title>
+  <style>body{margin:0;padding:20px;background:#f4f5f7;font-family:sans-serif}.wrap{max-width:440px;margin:0 auto;background:#fff;padding:20px;border-radius:22px}input,button{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0 12px;box-sizing:border-box}button{border:0;background:#18e0b5;color:#083329;font-weight:800;cursor:pointer}</style></head>
+  <body><div class="wrap"><div style="display:flex;justify-content:space-between"><strong>Admin İdarəetmə</strong><a href="/app">Kabinet →</a></div>
+  <label>Balans (₼)</label><input id="bal" value="${Number(state.balance).toFixed(2)}"/>
+  <label>Yeni əməliyyat başlığı</label><input id="title" placeholder="Məs: Kapital Bank ATM"/>
+  <label>Məbləğ (məs: -25 və ya 100)</label><input id="amt" placeholder="0"/>
+  <button id="save">Yadda saxla və sinxronla</button><div id="msg" style="font-weight:700"></div></div>
+  <script>document.getElementById("save").onclick=async()=>{const r=await fetch("/api/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({balance:document.getElementById("bal").value.replace(",","."),title:document.getElementById("title").value.trim(),amount:document.getElementById("amt").value.replace(",",".")})});const d=await r.json();document.getElementById("msg").textContent=d.ok?"Yeniləndi: "+Number(d.state.balance).toFixed(2)+" ₼":(d.error||"Xəta");};</script></body></html>`;
 }
 
 function readJsonBody(req) {
   return new Promise((resolve) => {
     let raw = "";
-    req.on("data", (chunk) => (raw += chunk));
-    req.on("end", () => {
-      try {
-        resolve(JSON.parse(raw || "{}"));
-      } catch {
-        resolve({});
-      }
-    });
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => { try { resolve(JSON.parse(raw || "{}")); } catch { resolve({}); } });
   });
 }
 
 const server = http.createServer(async (req, res) => {
-  const parsed = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
-  const pathname = parsed.pathname;
-
-  if (pathname === "/health") {
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: true }));
-  }
-
-  if (pathname === "/" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(renderLoginHtml());
-  }
-
-  if (pathname === "/app" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(renderAppHtml());
-  }
-
-  if (pathname === "/admin" && req.method === "GET") {
-    const isAdmin = getCookie(req, "m10_admin") === "1";
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(renderAdminHtml(isAdmin));
-  }
-
-  if (pathname === "/api/state" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: true, state }));
-  }
-
+  const pathname = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`).pathname;
+  if (pathname === "/health") { res.writeHead(200,{"Content-Type":"application/json"}); return res.end('{"ok":true}'); }
+  if (pathname === "/" && req.method === "GET") { res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}); return res.end(renderLoginHtml()); }
+  if (pathname === "/app" && req.method === "GET") { res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}); return res.end(renderAppHtml()); }
+  if (pathname === "/admin" && req.method === "GET") { res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"}); return res.end(renderAdminHtml(getCookie(req,"m10_admin")==="1")); }
+  if (pathname === "/api/state" && req.method === "GET") { res.writeHead(200,{"Content-Type":"application/json; charset=utf-8"}); return res.end(JSON.stringify({ok:true,state})); }
   if (pathname === "/api/login" && req.method === "POST") {
-    const body = await readJsonBody(req);
-    if (String(body.pin || "") === LOGIN_PIN) {
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-      return res.end(JSON.stringify({ ok: true }));
-    }
-    res.writeHead(401, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: false, error: "PIN səhvdir" }));
-  }
-
-  if (pathname === "/api/admin/login" && req.method === "POST") {
-    const body = await readJsonBody(req);
-    if (String(body.pin || "") === ADMIN_PIN) {
-      res.writeHead(200, {
-        "Content-Type": "application/json; charset=utf-8",
-        "Set-Cookie": "m10_admin=1; Path=/; HttpOnly; SameSite=Lax",
-      });
-      return res.end(JSON.stringify({ ok: true }));
-    }
-    res.writeHead(401, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: false, error: "Admin PIN səhvdir" }));
-  }
-
-  if (pathname === "/api/update" && req.method === "POST") {
-    const isAdmin = getCookie(req, "m10_admin") === "1";
-    if (!isAdmin) {
-      res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
-      return res.end(JSON.stringify({ ok: false, error: "Admin icazəsi yoxdur" }));
-    }
-    const body = await readJsonBody(req);
-    const parsedBal = Number(String(body.balance ?? "").replace(",", "."));
-    if (!Number.isNaN(parsedBal) && String(body.balance ?? "").trim() !== "") {
-      state.balance = parsedBal;
-    }
-    const parsedAmt = Number(String(body.amount ?? "").replace(",", "."));
-    if (body.title && !Number.isNaN(parsedAmt) && String(body.amount ?? "").trim() !== "") {
-      state.transactions.unshift({
-        id: Date.now(),
-        dateGroup: "Bu gün",
-        type: "m10",
-        title: String(body.title),
-        sub: "Admin yeniləməsi",
-        amount: parsedAmt,
-      });
-    }
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ ok: true, state }));
-  }
-
-  res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-  res.end("Not Found");
-});
-
-server.listen(PORT, HOST, () => {
-  const nets = os.networkInterfaces();
-  const ips = [];
-  for (const name of Object.keys(nets)) {
-    for (const net of nets[name] || []) {
-      if (net.family === "IPv4" && !net.internal) ips.push(net.address);
-    }
-  }
-  console.log(`Server running at http://${HOST}:${PORT} (LAN: ${ips.join(", ") || "none"})`);
-});
+    const b = await readJsonBody(req);
+    if (String(b.pin ||
