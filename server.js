@@ -99,8 +99,8 @@ const state = {
 
     // 26 dekabr (tək 1 balans artımı)
     { id: 55, dateGroup: "26 dekabr", type: "visa", title: "4960 44** **** 6185", subtitle: "Balans artımı", amount: 122650.0 }
+  ]
 };
-
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -381,9 +381,11 @@ function renderAppHtml() {
       for(const [g,items] of map.entries()){
         out+='<div class="tx-date">'+esc(g)+'</div>';
         for(const t of items){
-          const pos=Number(t.amount)>=0, cls=t.type==="kb"?"kb":t.type==="visa"?"visa":"m10", lbl=t.type==="kb"?"KB":t.type==="visa"?"VISA":"M10";
-          const amt=hidden?"•••• ₼":(pos?"+":"")+Number(t.amount).toFixed(2)+" ₼";
-          out+='<div class="tx"><div class="tx-b '+cls+'">'+lbl+'</div><div class="tx-m"><div class="tx-t">'+esc(t.title)+'</div><div class="tx-s">'+esc(t.sub)+'</div></div><div class="tx-a '+(pos?"pos":"")+'">'+amt+'</div></div>';
+          const amtNum = Number(t.amount);
+          const pos = amtNum >= 0, cls = t.type==="kb"?"kb":t.type==="visa"?"visa":"m10", lbl = t.type==="kb"?"KB":t.type==="visa"?"VISA":"M10";
+          const amt = hidden?"•••• ₼":(Number.isNaN(amtNum)?"0.00 ₼":(pos?"+":"")+amtNum.toFixed(2)+" ₼");
+          const subText = t.subtitle ?? t.sub ?? "";
+          out+='<div class="tx"><div class="tx-b '+cls+'">'+lbl+'</div><div class="tx-m"><div class="tx-t">'+esc(t.title)+'</div><div class="tx-s">'+esc(subText)+'</div></div><div class="tx-a '+(pos?"pos":"")+'">'+amt+'</div></div>';
         }
       }
       document.getElementById("txList").innerHTML = out;
