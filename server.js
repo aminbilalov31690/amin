@@ -99,9 +99,7 @@ const state = {
 
     // 26 dekabr (tək 1 balans artımı)
     { id: 55, dateGroup: "26 dekabr", type: "visa", title: "4960 44** **** 6185", subtitle: "Balans artımı", amount: 122650.0 }
-  ]
-};
-function escapeHtml(value) {
+    function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -474,3 +472,5 @@ server.listen(PORT, HOST, () => {
   const ips = Object.values(os.networkInterfaces()).flat().filter(n => n && n.family === "IPv4" && !n.internal).map(n => n.address);
   console.log(`Server running at http://${HOST}:${PORT} (LAN: ${ips.join(", ") || "none"})`);
 });
+  ]
+};
