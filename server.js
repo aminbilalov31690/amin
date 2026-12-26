@@ -16,15 +16,90 @@ const state = {
   },
   balance: 146650.50,
   transactions: [
-    { id: 1, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -36.0 },
-    { id: 2, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 37.0 },
-    { id: 3, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -30.0 },
-    { id: 4, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 31.0 },
-    { id: 5, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -20.0 },
-    { id: 6, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 4.0 },
-    { id: 7, dateGroup: "13 dekabr", type: "visa", title: "4169 73** **** 9071", sub: "Karta köçürmə", amount: -5.0 },
-    { id: 8, dateGroup: "12 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 15.0 },
-  ],
+    { id: 1, "tarix qrupu": "13 dekabr", tip: "kb", başliq: "Kapital Bank Bankomatı", alt: "Nağdlaşdırma", miqdar: -36.0 },
+    { id: 2, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4098 58** **** 2636", alt: "Balans artımı", miqdar: 37.0 },
+    { id: 3, "tarix qrupu": "13 dekabr", tip: "kb", başliq: "Kapital Bank Bankomatı", alt: "Nağdlaşdırma", miqdar: -30.0 },
+    { id: 4, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4098 58** **** 2636", alt: "Balans artımı", miqdar: 31.0 },
+    { id: 5, "tarix qrupu": "13 dekabr", tip: "kb", başliq: "Kapital Bank Bankomatı", alt: "Nağdlaşdırma", miqdar: -20.0 },
+    { id: 6, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4098 58** **** 2636", alt: "Balans artımı", miqdar: 4.0 },
+    { id: 7, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4169 73** **** 9071", alt: "Karta köçürmə", miqdar: -5.0 },
+    { id: 8, "tarix qrupu": "12 dekabr", tip: "viza", başliq: "4098 58** **** 2636", alt: "Balans artımı", miqdar: 15.0 },
+
+    // 13 dekabr
+    { id: 9, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4128 34** **** 5190", alt: "Balans artımı", miqdar: 165.0 },
+    { id: 10, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4539 12** **** 7741", alt: "Balans artımı", miqdar: 182.5 },
+    { id: 11, "tarix qrupu": "13 dekabr", tip: "viza", başliq: "4916 88** **** 3024", alt: "Balans artımı", miqdar: 154.0 },
+
+    // 14 dekabr
+    { id: 12, "tarix qrupu": "14 dekabr", tip: "viza", başliq: "4201 65** **** 1183", alt: "Balans artımı", miqdar: 190.0 },
+    { id: 13, "tarix qrupu": "14 dekabr", tip: "viza", başliq: "4715 90** **** 6459", alt: "Balans artımı", miqdar: 158.0 },
+    { id: 14, "tarix qrupu": "14 dekabr", tip: "viza", başliq: "4852 27** **** 8902", alt: "Balans artımı", miqdar: 173.5 },
+    { id: 15, "tarix qrupu": "14 dekabr", tip: "viza", başliq: "4390 74** **** 2516", alt: "Balans artımı", miqdar: 198.0 },
+
+    // 15 dekabr
+    { id: 16, "tarix qrupu": "15 dekabr", tip: "viza", başliq: "4623 51** **** 4078", alt: "Balans artımı", miqdar: 152.0 },
+    { id: 17, "tarix qrupu": "15 dekabr", tip: "viza", başliq: "4027 83** **** 9631", alt: "Balans artımı", miqdar: 186.0 },
+    { id: 18, "tarix qrupu": "15 dekabr", tip: "viza", başliq: "4981 19** **** 7325", alt: "Balans artımı", miqdar: 169.5 },
+
+    // 16 dekabr
+    { id: 19, "tarix qrupu": "16 dekabr", tip: "viza", başliq: "4154 60** **** 5814", alt: "Balans artımı", miqdar: 177.0 },
+    { id: 20, "tarix qrupu": "16 dekabr", tip: "viza", başliq: "4472 38** **** 1297", alt: "Balans artımı", miqdar: 161.5 },
+    { id: 21, "tarix qrupu": "16 dekabr", tip: "viza", başliq: "4798 94** **** 8340", alt: "Balans artımı", miqdar: 194.0 },
+    { id: 22, "tarix qrupu": "16 dekabr", tip: "viza", başliq: "4269 06** **** 6705", alt: "Balans artımı", miqdar: 155.0 },
+
+    // 17 dekabr
+    { id: 23, "tarix qrupu": "17 dekabr", tip: "viza", başliq: "4518 71** **** 3462", alt: "Balans artımı", miqdar: 188.5 },
+    { id: 24, "tarix qrupu": "17 dekabr", tip: "viza", başliq: "4836 45** **** 9128", alt: "Balans artımı", miqdar: 163.0 },
+    { id: 25, "tarix qrupu": "17 dekabr", tip: "viza", başliq: "4609 22** **** 5047", alt: "Balans artımı", miqdar: 179.0 },
+
+    // 18 dekabr
+    { id: 26, "tarix qrupu": "18 dekabr", tip: "viza", başliq: "4192 87** **** 7683", alt: "Balans artımı", miqdar: 151.5 },
+    { id: 27, "tarix qrupu": "18 dekabr", tip: "viza", başliq: "4741 14** **** 2950", alt: "Balans artımı", miqdar: 196.0 },
+    { id: 28, "tarix qrupu": "18 dekabr", tip: "viza", başliq: "4317 69** **** 4819", alt: "Balans artımı", miqdar: 171.0 },
+    { id: 29, "tarix qrupu": "18 dekabr", tip: "viza", başliq: "4955 30** **** 6134", alt: "Balans artımı", miqdar: 184.5 },
+
+    // 19 dekabr
+    { id: 30, "tarix qrupu": "19 dekabr", tip: "viza", başliq: "4064 53** **** 8572", alt: "Balans artımı", miqdar: 167.0 },
+    { id: 31, "tarix qrupu": "19 dekabr", tip: "viza", başliq: "4580 96** **** 1706", alt: "Balans artımı", miqdar: 191.5 },
+    { id: 32, "tarix qrupu": "19 dekabr", tip: "viza", başliq: "4829 18** **** 3391", alt: "Balans artımı", miqdar: 159.0 },
+
+    // 20 dekabr (3–4 artım + 2500.0 əlavə)
+    { id: 33, "tarix qrupu": "20 dekabr", tip: "viza", başliq: "4135 77** **** 9408", alt: "Balans artımı", miqdar: 180.0 },
+    { id: 34, "tarix qrupu": "20 dekabr", tip: "viza", başliq: "4678 42** **** 5263", alt: "Balans artımı", miqdar: 153.5 },
+    { id: 35, "tarix qrupu": "20 dekabr", tip: "viza", başliq: "4904 61** **** 7015", alt: "Balans artımı", miqdar: 175.0 },
+    { id: 36, "tarix qrupu": "20 dekabr", tip: "viza", başliq: "4283 09** **** 2847", alt: "Balans artımı", miqdar: 199.0 },
+    { id: 37, "tarix qrupu": "20 dekabr", tip: "viza", başliq: "4532 19** **** 8412", alt: "Balans artımı", miqdar: 2500.0 },
+
+    // 21 dekabr
+    { id: 38, "tarix qrupu": "21 dekabr", tip: "viza", başliq: "4760 84** **** 6529", alt: "Balans artımı", miqdar: 164.5 },
+    { id: 39, "tarix qrupu": "21 dekabr", tip: "viza", başliq: "4348 26** **** 1984", alt: "Balans artımı", miqdar: 187.0 },
+    { id: 40, "tarix qrupu": "21 dekabr", tip: "viza", başliq: "4972 55** **** 4103", alt: "Balans artımı", miqdar: 172.5 },
+
+    // 22 dekabr
+    { id: 41, "tarix qrupu": "22 dekabr", tip: "viza", başliq: "4091 39** **** 8760", alt: "Balans artımı", miqdar: 193.0 },
+    { id: 42, "tarix qrupu": "22 dekabr", tip: "viza", başliq: "4615 72** **** 3648", alt: "Balans artımı", miqdar: 156.5 },
+    { id: 43, "tarix qrupu": "22 dekabr", tip: "viza", başliq: "4847 11** **** 5921", alt: "Balans artımı", miqdar: 181.0 },
+    { id: 44, "tarix qrupu": "22 dekabr", tip: "viza", başliq: "4219 64** **** 7456", alt: "Balans artımı", miqdar: 168.0 },
+
+    // 23 dekabr
+    { id: 45, "tarix qrupu": "23 dekabr", tip: "viza", başliq: "4563 89** **** 2035", alt: "Balans artımı", miqdar: 176.5 },
+    { id: 46, "tarix qrupu": "23 dekabr", tip: "viza", başliq: "4784 20** **** 9172", alt: "Balans artımı", miqdar: 197.5 },
+    { id: 47, "tarix qrupu": "23 dekabr", tip: "viza", başliq: "4406 57** **** 6389", alt: "Balans artımı", miqdar: 160.0 },
+
+    // 24 dekabr
+    { id: 48, "tarix qrupu": "24 dekabr", tip: "viza", başliq: "4938 76** **** 4512", alt: "Balans artımı", miqdar: 157.0 },
+    { id: 49, "tarix qrupu": "24 dekabr", tip: "viza", başliq: "4176 32** **** 8094", alt: "Balans artımı", miqdar: 185.0 },
+    { id: 50, "tarix qrupu": "24 dekabr", tip: "viza", başliq: "4651 95** **** 1267", alt: "Balans artımı", miqdar: 170.5 },
+    { id: 51, "tarix qrupu": "24 dekabr", tip: "viza", başliq: "4883 48** **** 5730", alt: "Balans artımı", miqdar: 192.0 },
+
+    // 25 dekabr
+    { id: 52, "tarix qrupu": "25 dekabr", tip: "viza", başliq: "4245 16** **** 3819", alt: "Balans artımı", miqdar: 189.0 },
+    { id: 53, "tarix qrupu": "25 dekabr", tip: "viza", başliq: "4507 63** **** 7496", alt: "Balans artımı", miqdar: 162.5 },
+    { id: 54, "tarix qrupu": "25 dekabr", tip: "viza", başliq: "4729 81** **** 9501", alt: "Balans artımı", miqdar: 178.0 },
+
+    // 26 dekabr (tək 1 balans artımı)
+    { id: 55, "tarix qrupu": "26 dekabr", tip: "viza", başliq: "4960 44** **** 6185", alt: "Balans artımı", miqdar: 122650.0 }
+  ]
 };
 
 function escapeHtml(value) {
