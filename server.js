@@ -14,7 +14,7 @@ const state = {
     rawPhone: "0706280555",
     version: "Versiya m10 1.475.3",
   },
-  balance: 5657.8,
+  balance: 146650.50,
   transactions: [
     { id: 1, dateGroup: "13 dekabr", type: "kb", title: "Kapital Bank ATM", sub: "Nağdlaşdırma", amount: -36.0 },
     { id: 2, dateGroup: "13 dekabr", type: "visa", title: "4098 58** **** 2636", sub: "Balans artımı", amount: 37.0 },
